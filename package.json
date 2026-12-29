@@ -1,0 +1,57 @@
+{
+  "name": "mcp-wire-tap",
+  "version": "0.1.0",
+  "description": "Zero-dependency MCP stdio wire-tap, latency tracer, and LLM context token-burn auditor for Model Context Protocol servers.",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ai",
+    "llm",
+    "tokens",
+    "cli",
+    "debugger",
+    "json-rpc",
+    "devtools"
+  ],
+  "homepage": "https://github.com/WALID1618Y/mcp-wire-tap#readme",
+  "bugs": {
+    "url": "https://github.com/WALID1618Y/mcp-wire-tap/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/WALID1618Y/mcp-wire-tap.git"
+  },
+  "license": "MIT",
+  "author": "WALID1618Y",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "mcp-wire-tap": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "clean": "node -e \"import('node:fs').then(fs => { fs.rmSync('dist', { recursive: true, force: true }); fs.rmSync('.tmp-test', { recursive: true, force: true }); })\"",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.test.json --noEmit",
+    "test": "tsc -p tsconfig.json && tsc -p tsconfig.test.json && node --test .tmp-test/test/tokens.test.js .tmp-test/test/wire.test.js .tmp-test/test/cli.test.js",
+    "prepublishOnly": "npm run clean && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "typescript": "^5.7.3"
+  }
+}
