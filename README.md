@@ -1,7 +1,7 @@
 # mcp-wire-tap
 
 [![CI](https://github.com/WALID1618Y/mcp-wire-tap/actions/workflows/ci.yml/badge.svg)](https://github.com/WALID1618Y/mcp-wire-tap/actions/workflows/ci.yml)
-[![npm version](https://img.shields.io/npm/v/mcp-wire-tap)](https://www.npmjs.com/package/mcp-wire-tap)
+[![npm version](https://img.shields.io/npm/v/mcp-token-tap)](https://www.npmjs.com/package/mcp-token-tap)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
 
@@ -21,7 +21,7 @@ MCP servers silently eat context windows in two places: massive `tools/list` sch
 ### Audit any MCP server's tool schemas in 1 second
 
 ```bash
-npx mcp-wire-tap inspect -- node ./your-mcp-server.js
+npx mcp-token-tap inspect -- node ./your-mcp-server.js
 ```
 
 Example output:
@@ -37,13 +37,13 @@ mcp-wire-tap inspect — 3 tools | ~1,420 est. context tokens (5.3 KB) | 42ms
 Fail CI if `tools/list` exceeds a token budget:
 
 ```bash
-npx mcp-wire-tap inspect --max-tokens 4000 -- node ./your-mcp-server.js
+npx mcp-token-tap inspect --max-tokens 4000 -- node ./your-mcp-server.js
 ```
 
 ### Trace live MCP traffic transparently
 
 ```bash
-mcp-wire-tap --log trace.jsonl -- node ./your-mcp-server.js
+mcp-token-tap --log trace.jsonl -- node ./your-mcp-server.js
 ```
 
 ```text
@@ -56,7 +56,7 @@ mcp-wire-tap --log trace.jsonl -- node ./your-mcp-server.js
 ## Programmatic API
 
 ```ts
-import { JsonRpcFramer, WireTapTracker, estimateTokens } from "mcp-wire-tap";
+import { JsonRpcFramer, WireTapTracker, estimateTokens } from "mcp-token-tap";
 
 const tracker = new WireTapTracker();
 tracker.recordFrame("client->server", JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }));
